@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About - Bali Driver</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f8fafc;
+      color:#111827;
+      overflow-x:hidden;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    section{
+      padding:90px 7%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:50px;
+      font-weight:700;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      padding:18px 7%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      background:rgba(255,255,255,0.75);
+      backdrop-filter:blur(12px);
+
+      z-index:1000;
+
+      box-shadow:0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#0f172a;
+    }
+
+    .menu{
+      display:flex;
+      gap:30px;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#111827;
+      font-weight:500;
+      position:relative;
+    }
+
+    .menu a::after{
+      content:'';
+      position:absolute;
+      width:0;
+      height:2px;
+      background:#16a34a;
+      left:0;
+      bottom:-5px;
+      transition:0.3s;
+    }
+
+    .menu a:hover::after,
+    .menu a.active::after{
+      width:100%;
+    }
+
+    .menu a.active{
+      color:#16a34a;
+    }
+
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      gap:5px;
+      cursor:pointer;
+    }
+
+    .hamburger span{
+      width:25px;
+      height:3px;
+      background:#111827;
+      border-radius:20px;
+    }
+
+    /* HERO */
+
+    .hero{
+      padding-top:160px;
+      padding-bottom:100px;
+      background:linear-gradient(to right,#ecfdf5,#f8fafc);
+    }
+
+    .hero-container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-image img{
+      width:100%;
+      height:500px;
+      object-fit:cover;
+      border-radius:30px;
+
+      box-shadow:0 15px 40px rgba(0,0,0,0.1);
+    }
+
+    .hero-content h1{
+      font-size:55px;
+      margin-bottom:20px;
+      color:#0f172a;
+    }
+
+    .hero-content p{
+      font-size:18px;
+      line-height:1.9;
+      color:#475569;
+      margin-bottom:20px;
+    }
+
+    .hero-content .btn{
+      display:inline-block;
+      margin-top:10px;
+    }
+
+    /* BUTTON */
+
+    .btn{
+      padding:14px 32px;
+      border-radius:999px;
+
+      background:#16a34a;
+      color:white;
+
+      text-decoration:none;
+
+      font-weight:600;
+
+      transition:0.3s;
+
+      box-shadow:0 10px 25px rgba(22,163,74,0.25);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:#15803d;
+    }
+
+    /* DRIVER */
+
+    .driver-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:25px;
+      padding:25px;
+
+      text-align:center;
+
+      box-shadow:0 10px 30px rgba(0,0,0,0.06);
+
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .driver-img{
+      width:120px;
+      height:120px;
+
+      object-fit:cover;
+      border-radius:50%;
+
+      margin:auto;
+      margin-bottom:20px;
+
+      border:5px solid #dcfce7;
+    }
+
+    .card h3{
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .vehicle{
+      color:#16a34a;
+      font-weight:600;
+      margin-bottom:10px;
+    }
+
+    .driver-desc{
+      color:#64748b;
+      line-height:1.7;
+      margin-bottom:20px;
+      font-size:15px;
+    }
+
+    .wa-btn{
+      display:block;
+
+      background:#25D366;
+      color:white;
+
+      text-decoration:none;
+
+      padding:14px;
+
+      border-radius:14px;
+
+      font-weight:600;
+
+      transition:0.3s;
+    }
+
+    .wa-btn:hover{
+      transform:scale(1.03);
+    }
+
+    /* SCROLL */
+
+    .reveal{
+      opacity:0;
+      transform:translateY(70px);
+      transition:1s;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#0f172a;
+      color:white;
+
+      text-align:center;
+
+      padding:30px;
+      margin-top:40px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero-container{
+        grid-template-columns:1fr;
+      }
+
+      .hero-content{
+        text-align:center;
+      }
+
+      .hero-content h1{
+        font-size:42px;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      nav{
+        padding:16px 5%;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+
+      .menu{
+        position:absolute;
+
+        top:80px;
+        right:-100%;
+
+        width:230px;
+
+        background:white;
+
+        flex-direction:column;
+
+        padding:30px;
+
+        border-radius:20px;
+
+        transition:0.4s;
+
+        box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      }
+
+      .menu.active{
+        right:5%;
+      }
+
+      section{
+        padding:70px 5%;
+      }
+
+      .section-title{
+        font-size:32px;
+      }
+
+      .hero{
+        padding-top:140px;
+      }
+
+      .hero-content h1{
+        font-size:34px;
+      }
+
+      .hero-content p{
+        font-size:16px;
+      }
+
+      .hero-image img{
+        height:350px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      Bali Driver
+    </div>
+
+    <div class="menu" id="menu">
+
+      <a href="./index.html">Home</a>
+      <a href="#" class="active">About</a>
+      <a href="./destination.html">Destination</a>
+      <a href="./images.html">Images</a>
+
+    </div>
+
+    <div class="hamburger" id="hamburger">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </div>
+
+  </nav>
+
+  <!-- ABOUT -->
+
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <div class="hero-image reveal">
+
+        <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=1400">
+
+      </div>
+
+      <div class="hero-content reveal">
+
+        <h1>
+          About Bali Driver
+        </h1>
+
+        <p>
+          Bali Driver is a trusted transportation and private tour service in Bali. 
+          We provide professional drivers, comfortable vehicles, and flexible travel experiences 
+          for local and international tourists.
+        </p>
+
+        <p>
+          From airport transfers, city tours, beaches, waterfalls, temples, 
+          to custom trips around Bali island, our team is ready to help make your holiday easier, safer, and unforgettable.
+        </p>
+
+        <a href="https://wa.me/6281234567890?text=Halo%20saya%20ingin%20booking%20driver" class="btn">
+          Contact Us
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DRIVER LIST -->
+
+  <section class="reveal">
+
+    <h2 class="section-title">
+      Our Professional Drivers
+    </h2>
+
+    <div class="driver-grid">
+
+      <div class="card reveal">
+
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="driver-img">
+
+        <h3>Made Wijaya</h3>
+
+        <p class="vehicle">
+          Toyota Avanza
+        </p>
+
+        <p class="driver-desc">
+          Friendly local driver with more than 5 years experience handling Bali private tours.
+        </p>
+
+        <a href="https://wa.me/6281234567890?text=Halo%20Made%20saya%20ingin%20booking%20driver" class="wa-btn">
+          Hubungi Driver
+        </a>
+
+      </div>
+
+      <div class="card reveal">
+
+        <img src="https://randomuser.me/api/portraits/men/45.jpg" class="driver-img">
+
+        <h3>Ketut Arya</h3>
+
+        <p class="vehicle">
+          Toyota Innova
+        </p>
+
+        <p class="driver-desc">
+          Experienced Bali tour driver specializing in family and group vacation trips.
+        </p>
+
+        <a href="https://wa.me/6281234567890?text=Halo%20Ketut%20saya%20ingin%20booking%20driver" class="wa-btn">
+          Hubungi Driver
+        </a>
+
+      </div>
+
+      <div class="card reveal">
+
+        <img src="https://randomuser.me/api/portraits/women/65.jpg" class="driver-img">
+
+        <h3>Putu Lestari</h3>
+
+        <p class="vehicle">
+          Toyota Hiace
+        </p>
+
+        <p class="driver-desc">
+          Professional tour guide and driver for large group travel and airport transport.
+        </p>
+
+        <a href="https://wa.me/6281234567890?text=Halo%20Putu%20saya%20ingin%20booking%20driver" class="wa-btn">
+          Hubungi Driver
+        </a>
+
+      </div>
+
+      <div class="card reveal">
+
+        <img src="https://randomuser.me/api/portraits/men/61.jpg" class="driver-img">
+
+        <h3>Komang Adi</h3>
+
+        <p class="vehicle">
+          Suzuki Ertiga
+        </p>
+
+        <p class="driver-desc">
+          Recommended for city tours, beach trips, and comfortable full day transportation.
+        </p>
+
+        <a href="https://wa.me/6281234567890?text=Halo%20Komang%20saya%20ingin%20booking%20driver" class="wa-btn">
+          Hubungi Driver
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Erik - Bali Online Driver Service
+  </footer>
+
+  <script>
+
+    // MOBILE MENU
+
+    const hamburger = document.getElementById('hamburger');
+
+    const menu = document.getElementById('menu');
+
+    hamburger.addEventListener('click', () => {
+
+      menu.classList.toggle('active');
+
+    });
+
+    // SCROLL ANIMATION
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealOnScroll(){
+
+      reveals.forEach((element) => {
+
+        const windowHeight = window.innerHeight;
+
+        const elementTop = element.getBoundingClientRect().top;
+
+        const visible = 100;
+
+        if(elementTop < windowHeight - visible){
+
+          element.classList.add('active');
+
+        }
+
+      });
+
+    }
+
+    window.addEventListener('scroll',revealOnScroll);
+
+    revealOnScroll();
+
+  </script>
+
+</body>
+</html>

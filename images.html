@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Image Gallery - Bali Driver</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f8fafc;
+      color:#111827;
+      overflow-x:hidden;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    section{
+      padding:90px 7%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    .section-subtitle{
+      text-align:center;
+      max-width:750px;
+      margin:auto;
+      margin-bottom:60px;
+
+      color:#64748b;
+      line-height:1.8;
+      font-size:17px;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+
+      padding:18px 7%;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      background:rgba(255,255,255,0.75);
+      backdrop-filter:blur(12px);
+
+      z-index:1000;
+
+      box-shadow:0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#0f172a;
+    }
+
+    .menu{
+      display:flex;
+      gap:30px;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:#111827;
+      font-weight:500;
+      position:relative;
+    }
+
+    .menu a::after{
+      content:'';
+      position:absolute;
+      width:0;
+      height:2px;
+      background:#16a34a;
+      left:0;
+      bottom:-5px;
+      transition:0.3s;
+    }
+
+    .menu a:hover::after,
+    .menu a.active::after{
+      width:100%;
+    }
+
+    .menu a.active{
+      color:#16a34a;
+    }
+
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      gap:5px;
+      cursor:pointer;
+    }
+
+    .hamburger span{
+      width:25px;
+      height:3px;
+      background:#111827;
+      border-radius:20px;
+    }
+
+    /* HERO */
+
+    .hero{
+      padding-top:160px;
+      padding-bottom:80px;
+
+      background:linear-gradient(to right,#ecfdf5,#f8fafc);
+    }
+
+    /* GALLERY */
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .gallery-card{
+      background:white;
+
+      border-radius:25px;
+      overflow:hidden;
+
+      box-shadow:0 10px 30px rgba(0,0,0,0.06);
+
+      transition:0.4s;
+    }
+
+    .gallery-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .gallery-card img{
+      width:100%;
+      height:250px;
+
+      object-fit:cover;
+    }
+
+    .gallery-content{
+      padding:22px;
+    }
+
+    .gallery-content h3{
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    .gallery-content p{
+      color:#64748b;
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    .tag{
+      display:inline-block;
+
+      margin-top:15px;
+
+      padding:8px 16px;
+
+      background:#dcfce7;
+      color:#15803d;
+
+      border-radius:999px;
+
+      font-size:14px;
+      font-weight:600;
+    }
+
+    /* SCROLL */
+
+    .reveal{
+      opacity:0;
+      transform:translateY(70px);
+      transition:1s;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#0f172a;
+      color:white;
+
+      text-align:center;
+
+      padding:30px;
+      margin-top:40px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      nav{
+        padding:16px 5%;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+
+      .menu{
+        position:absolute;
+
+        top:80px;
+        right:-100%;
+
+        width:230px;
+
+        background:white;
+
+        flex-direction:column;
+
+        padding:30px;
+
+        border-radius:20px;
+
+        transition:0.4s;
+
+        box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      }
+
+      .menu.active{
+        right:5%;
+      }
+
+      section{
+        padding:70px 5%;
+      }
+
+      .hero{
+        padding-top:140px;
+      }
+
+      .section-title{
+        font-size:32px;
+      }
+
+      .section-subtitle{
+        font-size:16px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      Bali Driver
+    </div>
+
+    <div class="menu" id="menu">
+
+      <a href="./index.html">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./destination.html">Destination</a>
+      <a href="#" class="active">Images</a>
+
+    </div>
+
+    <div class="hamburger" id="hamburger">
+
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h1 class="section-title">
+      Bali Tourism Gallery
+    </h1>
+
+    <p class="section-subtitle">
+      Explore beautiful photos from famous tourist destinations in Bali island. 
+      From beaches, temples, rice terraces, waterfalls, and mountain views.
+    </p>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section class="reveal">
+
+    <div class="gallery-grid">
+
+      <!-- UBUD -->
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Ubud #1</h3>
+
+          <p>
+            Gianyar, Bali
+          </p>
+
+          <span class="tag">
+            Rice Terrace
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Ubud #2</h3>
+
+          <p>
+            Gianyar, Bali
+          </p>
+
+          <span class="tag">
+            Nature View
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Ubud #3</h3>
+
+          <p>
+            Gianyar, Bali
+          </p>
+
+          <span class="tag">
+            Jungle Resort
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- TANAH LOT -->
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Tanah Lot #1</h3>
+
+          <p>
+            Tabanan, Bali
+          </p>
+
+          <span class="tag">
+            Temple Sunset
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Tanah Lot #2</h3>
+
+          <p>
+            Tabanan, Bali
+          </p>
+
+          <span class="tag">
+            Ocean View
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- BEACH -->
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Nusa Dua Beach #1</h3>
+
+          <p>
+            Badung, Bali
+          </p>
+
+          <span class="tag">
+            Beach
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Nusa Dua Beach #2</h3>
+
+          <p>
+            Badung, Bali
+          </p>
+
+          <span class="tag">
+            Blue Ocean
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- MOUNT BATUR -->
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Mount Batur #1</h3>
+
+          <p>
+            Kintamani, Bali
+          </p>
+
+          <span class="tag">
+            Sunrise Trekking
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Mount Batur #2</h3>
+
+          <p>
+            Kintamani, Bali
+          </p>
+
+          <span class="tag">
+            Volcano View
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- WATERFALL -->
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Waterfall #1</h3>
+
+          <p>
+            Bali Nature Destination
+          </p>
+
+          <span class="tag">
+            Waterfall
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Waterfall #2</h3>
+
+          <p>
+            Bali Nature Destination
+          </p>
+
+          <span class="tag">
+            Tropical Forest
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- TEMPLE -->
+
+      <div class="gallery-card reveal">
+
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200">
+
+        <div class="gallery-content">
+
+          <h3>Bali Temple #1</h3>
+
+          <p>
+            Bali Cultural Destination
+          </p>
+
+          <span class="tag">
+            Traditional Temple
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Erik - Bali Online Driver Service
+  </footer>
+
+  <script>
+
+    // MOBILE MENU
+
+    const hamburger = document.getElementById('hamburger');
+
+    const menu = document.getElementById('menu');
+
+    hamburger.addEventListener('click', () => {
+
+      menu.classList.toggle('active');
+
+    });
+
+    // SCROLL REVEAL
+
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealOnScroll(){
+
+      reveals.forEach((element) => {
+
+        const windowHeight = window.innerHeight;
+
+        const elementTop = element.getBoundingClientRect().top;
+
+        const visible = 100;
+
+        if(elementTop < windowHeight - visible){
+
+          element.classList.add('active');
+
+        }
+
+      });
+
+    }
+
+    window.addEventListener('scroll',revealOnScroll);
+
+    revealOnScroll();
+
+  </script>
+
+</body>
+</html>
